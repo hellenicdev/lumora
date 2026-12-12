@@ -8,8 +8,6 @@ if (dsn) {
     dsn,
     environment: config.nodeEnv,
 
-    // Send structured logs to Sentry
-    enableLogs: true,
     // Tracing — 10% of transactions by default, override via SENTRY_TRACES_SAMPLE_RATE
     tracesSampleRate: parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE || '0.1'),
     dataCollection: {
