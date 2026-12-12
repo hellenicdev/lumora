@@ -31,6 +31,12 @@ app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(compression());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+// Express 5 leaves req.body undefined when no parser runs. Handlers and
+// validate() read fields off an object, which is what Express 4 provided.
+app.use((req, _res, next) => {
+  if (req.body === undefined) req.body = {};
+  next();
+});
 app.use(cookieParser());
 app.use(requireAllowedOrigin);
 
